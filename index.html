@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldWallet | Secure Digital Payments</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <nav class="floating-nav glass">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+          style="width: 28px; vertical-align: middle; margin-right: 8px;">
+          <path d="M12 2L3 7V12C3 17.5 7.1 22 12 23C16.9 22 21 17.5 21 12V7L12 2Z" fill="var(--primary)"
+            fill-opacity="0.1" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        Shield<span>Wallet</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#payments">Payments</a></li>
+        <li><a href="#profile" id="nav-profile">Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Home Page -->
+    <section id="home-page" class="page-section">
+      <div class="hero">
+        <div class="badge">Verified Protection</div>
+        <h1>Simplified & Secure <span>Digital Payments</span></h1>
+        <p>A minimalist personal wallet focused on security and clarity. Manage your transactions with
+          professional-grade
+          logic and zero clutter.</p>
+        <div class="hero-btns">
+          <a href="#profile" class="btn btn-primary">Get Started</a>
+          <a href="#payments" class="btn btn-secondary">Go to Payments</a>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass">
+          <div class="icon">✨</div>
+          <h3>Seamless Sync</h3>
+          <p>Your transactions are queued and processed with instant reliability across all your devices.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="icon">🛡️</div>
+          <h3>Immutable History</h3>
+          <p>Full transaction auditing ensures every penny is accounted for in a permanent, secure log.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="icon">🚀</div>
+          <h3>Smart Limits</h3>
+          <p>Integrated velocity protection keeps your account safe from rapid, unauthorized activity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile / Login Page -->
+    <section id="profile-page" class="page-section" style="display: none;">
+      <div class="auth-container">
+        <!-- Create User Section -->
+        <div class="card glass" id="create-user-section">
+          <h2>Create Account</h2>
+          <p class="subtitle">Join ShieldWallet to start secure transactions.</p>
+          <div class="form-group">
+            <label for="userId">User ID</label>
+            <input type="text" id="userId" placeholder="e.g. USER123">
+          </div>
+          <div class="form-group">
+            <label for="initialBalance">Initial Balance (₹)</label>
+            <input type="number" id="initialBalance" placeholder="e.g. 100000" min="0">
+          </div>
+          <button id="btn-create-account" class="btn btn-primary">Create Account</button>
+        </div>
+
+        <!-- Active User Info -->
+        <div class="card glass" id="active-user-info" style="display: none;">
+          <h2>User Profile</h2>
+          <div class="profile-stats bento-stats">
+            <div class="stat-card glass">
+              <span class="label">User ID</span>
+              <span id="display-profile-userId" class="value">-</span>
+            </div>
+            <div class="stat-card glass">
+              <span class="label">Account Status</span>
+              <span id="display-profile-status" class="status-badge status-active">🟢 Active</span>
+            </div>
+            <div class="stat-card glass wide">
+              <span class="label">Wallet Balance</span>
+              <span id="display-profile-balance" class="value x-large">₹0</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">Switch
+            Account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payments Page -->
+    <section id="payments-page" class="page-section" style="display: none;">
+      <div id="fraud-alert" class="alert alert-error" style="display: none;">
+        ⚠ Fraud Detected – Account Blocked
+      </div>
+
+      <div class="logged-in-only" id="payments-content" style="display: none;">
+        <div class="bento-grid">
+          <!-- Balance Bento -->
+          <div class="card glass balance-bento">
+            <span class="label">Available Balance</span>
+            <h2 id="display-balance" class="large-amount">₹0</h2>
+            <div class="bento-footer">
+              <span id="display-userId-dash">User: -</span> • <span id="display-status-dash"
+                class="status-badge status-active">Active</span>
+            </div>
+          </div>
+
+          <!-- Action Bento -->
+          <div class="card glass action-bento">
+            <h2>Transfer Money</h2>
+            <div class="form-group">
+              <input type="number" id="txnAmount" placeholder="Amount (₹)" min="1">
+            </div>
+            <button id="btn-make-transaction" class="btn btn-primary">Send Now</button>
+          </div>
+
+          <!-- Spending Analytics Bento -->
+          <div class="card glass chart-bento">
+            <h2>Spending Trend</h2>
+            <div id="spending-chart" class="mini-chart">
+              <div class="empty-state-visual">
+                <span class="empty-icon">📊</span>
+                <p>No transactions yet</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logic Lab (Visualizers) -->
+          <div class="card glass logic-lab-bento">
+            <h2>Activity Insights</h2>
+            <div class="visualizers-container">
+              <div class="viz-track">
+                <label>Recent Session (FIFO)</label>
+                <div id="queue-visual" class="queue-viz">
+                  <!-- Queue elements -->
+                </div>
+              </div>
+              <div class="viz-track">
+                <label>Transaction History (LIFO)</label>
+                <div id="stack-visual" class="stack-viz">
+                  <!-- Stack elements -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions List -->
+          <div class="card glass list-bento">
+            <h2>Activity Feed</h2>
+            <ul id="history-stack-list" class="transaction-list">
+              <li class="empty-state-visual">
+                <span class="empty-icon">🧾</span>
+                <p>History is empty</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Not Logged In Message -->
+      <div id="login-reminder" class="card glass empty-state-card">
+        <div class="lock-icon">🔒</div>
+        <h2>Payments Locked</h2>
+        <p>Please connect your profile to access secure payments.</p>
+        <a href="#profile" class="btn btn-primary"
+          style="display: inline-block; margin-top: 1.5rem; text-decoration: none; width: auto;">Connect Now</a>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
